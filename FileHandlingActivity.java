@@ -8,12 +8,15 @@ public class FileHandlingActivity {
         File dir = new File("JavaFileSystem");
         dir.mkdir();
         // b. Create three text files
-        
+        File file = new File("JavaFileSystem/notes.txt");
+        file.createNewFile();
+        File file1 = new File("JavaFileSystem/data.txt");
+        file.createNewFile();
+        File file2 = new File("JavaFileSystem/log.txt");
+        file.createNewFile();
         // c. Write messages to files
         
         // d. Read and display file contents
-        
-
         
         // e. Create backup directory
         
