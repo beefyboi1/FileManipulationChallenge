@@ -11,9 +11,9 @@ public class FileHandlingActivity {
         File file = new File("JavaFileSystem/notes.txt");
         file.createNewFile();
         File file1 = new File("JavaFileSystem/data.txt");
-        file.createNewFile();
+        file1.createNewFile();
         File file2 = new File("JavaFileSystem/log.txt");
-        file.createNewFile();
+        file2.createNewFile();
         // c. Write messages to files
         try (BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter("JavaFileSystem/notes.txt"))) {
             bufferedWriter.write("secret stuff by angus");
@@ -55,9 +55,11 @@ public class FileHandlingActivity {
 
         System.out.println(content.toString());
         // e. Create backup directory
-        
+        File subdir = new File("JavaFileSystem/Backup");
+        subdir.mkdir();
         // f. Copy contents to backup file
-        
+      
         // g. List all files in both directories
+      
     }
 }
