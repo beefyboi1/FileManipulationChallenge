@@ -15,9 +15,25 @@ public class FileHandlingActivity {
         File file2 = new File("JavaFileSystem/log.txt");
         file.createNewFile();
         // c. Write messages to files
-        
+        try (BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter("JavaFileSystem/notes.txt"))) {
+            bufferedWriter.write("secret stuff by angus");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        try (BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter("JavaFileSystem/data.txt"))) {
+            bufferedWriter.write("encrypted message: #a*KIP)):+_}P");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        try (BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter("JavaFileSystem/log.txt"))) {
+            bufferedWriter.write("decrypted message: You Stink");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
         // d. Read and display file contents
-        
+  
         // e. Create backup directory
         
         // f. Copy contents to backup file
