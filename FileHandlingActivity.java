@@ -58,8 +58,14 @@ public class FileHandlingActivity {
         File subdir = new File("JavaFileSystem/Backup");
         subdir.mkdir();
         // f. Copy contents to backup file
-      
+        File backup = new File("JavaFileSystem/Backup/backup.txt");
+        backup.createNewFile();
+        try (BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter("JavaFileSystem/Backup/backup.txt"))) {
+            bufferedWriter.write(content.toString());
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
         // g. List all files in both directories
-      
+        
     }
 }
