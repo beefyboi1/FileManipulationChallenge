@@ -33,7 +33,27 @@ public class FileHandlingActivity {
             e.printStackTrace();
         }
         // d. Read and display file contents
-  
+        StringBuilder content = new StringBuilder();
+        try (BufferedReader br = new BufferedReader(new FileReader("JavaFileSystem/notes.txt"))) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                content.append(line);
+            }
+        }
+        try (BufferedReader br = new BufferedReader(new FileReader("JavaFileSystem/data.txt"))) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                content.append(line);
+            }
+        }
+        try (BufferedReader br = new BufferedReader(new FileReader("JavaFileSystem/log.txt"))) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                content.append(line);
+            }
+        }
+
+        System.out.println(content.toString());
         // e. Create backup directory
         
         // f. Copy contents to backup file
